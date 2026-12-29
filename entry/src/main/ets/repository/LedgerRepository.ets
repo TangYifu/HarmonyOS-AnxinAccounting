@@ -98,11 +98,11 @@ export class LedgerRepository {
     if (!uris || uris.length === 0) {
       throw new Error('已取消导出')
     }
-    const file = fs.openSync(uris[0], fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC)
+    const file: fs.File = await fs.open(uris[0], fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC)
     try {
-      fs.writeSync(file.fd, value)
+      await fs.write(file.fd, value)
     } finally {
-      fs.closeSync(file)
+      await fs.close(file)
     }
     return uris[0]
   }
